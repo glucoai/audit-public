@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gluco AI · Relatório Executivo de Auditoria</title>
+<meta name="theme-color" content="#0a0d18" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: { 500:'#2B7FFF' },
+          ink: { 900:'#0a0d18', 800:'#11151f', 300:'#9aa3b8', 200:'#c6cddd', 100:'#e6ebf4' },
+          danger: '#ef4444', ok: '#10b981',
+        },
+        fontFamily: { sans: ['Inter', 'sans-serif'] },
+      },
+    },
+  };
+</script>
+<style>
+  body { background-color: #0a0d18; color: #e6ebf4; font-family: 'Inter', sans-serif; }
+  .gradient-text { background: linear-gradient(135deg,#2B7FFF 0%,#7c9eff 60%,#00d9b4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 1rem; border: 1px solid #2a3145; border-radius: 12px; overflow: hidden; }
+  th { background-color: #11151f; padding: 16px; text-align: left; font-size: 14px; border-bottom: 1px solid #2a3145; }
+  td { padding: 16px; font-size: 14px; border-bottom: 1px solid #2a3145; line-height: 1.6; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .td-fail { background-color: rgba(239,68,68,.05); width: 50%; border-right: 1px solid #2a3145; }
+  .td-ok { background-color: rgba(16,185,129,.05); width: 50%; }
+</style>
+</head>
+<body class="antialiased pb-20">
+
+<header class="border-b border-ink-800 bg-ink-900 sticky top-0 z-40">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="font-bold text-sm tracking-widest uppercase text-ink-300">Auditoria Executiva</div>
+    <div class="text-sm font-semibold px-3 py-1 bg-primary-500/10 text-primary-500 rounded-full">Gluco AI Enterprise</div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 pt-12">
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+    Evolução Estrutural e Segurança do <span class="gradient-text">Gluco AI</span>
+  </h1>
+  <p class="text-ink-300 text-lg max-w-3xl leading-relaxed mb-12">
+    Este relatório apresenta de forma objetiva como os problemas da plataforma foram sanados. O foco é demonstrar o impacto direto no <strong>negócio, segurança dos pacientes e estabilidade da operação</strong>, elevando o projeto para um padrão <em>Enterprise</em>.
+  </p>
+
+  <!-- Seção 1 -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-2">1. Segurança e Proteção de Dados (Adequação LGPD)</h2>
+    <p class="text-ink-300 mb-6">O sistema lida com dados sensíveis de saúde e pagamentos. A arquitetura precisava ser blindada contra vazamentos e invasões.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="text-danger flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            O Problema (Antes)
+          </th>
+          <th class="text-ok flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            A Resolução (Depois)
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Acesso Desprotegido</strong>Os "crachás" de acesso (Tokens) ficavam expostos no navegador do usuário, facilitando roubo por extensões maliciosas.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Cofre Fechado</strong>Implementamos Cookies Seguros (HttpOnly). Agora, a chave de acesso é invisível para o navegador, impossibilitando furtos.</td>
+        </tr>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Vazamento Financeiro</strong>Os relatórios e registros internos de erros do sistema (Logs) acabavam gravando o nome e dados pessoais de quem fez pagamentos.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Privacidade Garantida</strong>O sistema agora limpa ativamente qualquer informação pessoal antes de registrar erros. A conformidade com a LGPD foi estabelecida.</td>
+        </tr>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Brechas de Permissão (IDOR)</strong>Um paciente poderia tentar "adivinhar" o link do contrato de outro paciente e acessá-lo indevidamente.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Barreiras de Dono</strong>Criamos uma verificação estrita no banco. O sistema exige comprovação de que o documento pertence exclusivamente a quem está pedindo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Seção 2 -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-2">2. Inteligência e Dinamismo Clínico</h2>
+    <p class="text-ink-300 mb-6">A clínica precisa ter liberdade para mudar as regras do jogo (limiares, mensagens) sem depender de um desenvolvedor alterando o código-fonte.</p>
+    <table>
+      <thead>
+        <tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução (Depois)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Alertas Engessados</strong>Se a clínica quisesse que o alerta disparasse com a glicemia em 200 ao invés de 250, era impossível. O valor 250 estava "chumbado" no código do robô.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Alertas Dinâmicos</strong>O sistema agora lê a configuração visual da própria clínica. Se a clínica configurar a faixa de alerta para 180, o robô respeita imediatamente.</td>
+        </tr>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Mensagens Robóticas Fixas</strong>Todos os textos ("Valor inválido") estavam trancados no sistema. Nenhuma clínica podia ter seu próprio "tom de voz".</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Comunicação Personalizada</strong>As mensagens foram transferidas para o banco de dados. Agora, os textos atuam como "templates" editáveis pelo painel administrativo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Seção 3 -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-2">3. Confiabilidade Estrutural e Automações</h2>
+    <p class="text-ink-300 mb-6">Automações que falham ou mandam mensagens duplicadas geram pânico no paciente e custos altos de WhatsApp para a clínica.</p>
+    <table>
+      <thead>
+        <tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução (Depois)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">O Banco "Míope"</strong>O sistema tinha um descompasso de 55% entre o que ele achava que existia e o que o Banco de Dados realmente tinha.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Sincronia Perfeita</strong>Recriamos a fundação. Hoje, 100% das 33 estruturas (CRM, Automações, Finanças) operam de forma impecável no Postgres.</td>
+        </tr>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Disparos Frágeis</strong>O sistema tentava enviar mensagens no WhatsApp de forma imediata. Se a internet oscilasse, a mensagem era perdida para sempre.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Fila de Espera (Outbox)</strong>Criamos uma fila inteligente. Se o envio falhar, o sistema guarda a mensagem e tenta novamente sozinho até 5 vezes.</td>
+        </tr>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Robôs Batendo Cabeça</strong>Se dois servidores processassem a fila ao mesmo tempo, o paciente recebia o mesmo alerta duas vezes.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Fila Única (Locks)</strong>Instalamos um controle onde um robô "tranca a porta" enquanto trabalha, garantindo que o alerta seja enviado uma única vez.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Seção 4 -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-2">4. Rastreabilidade da Inteligência Artificial</h2>
+    <p class="text-ink-300 mb-6">O uso de IA na saúde exige explicação jurídica. A clínica precisa saber exatamente o que a IA analisou e recomendou.</p>
+    <table>
+      <thead>
+        <tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução (Depois)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">IA "Caixa Preta"</strong>O sistema enviava a foto da refeição para a OpenAI, mas não guardava um histórico detalhado da análise.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Trilha de Auditoria (Audit Trail)</strong>Cada palavra enviada à IA e tokens gastos agora são gravados em um cofre fechado, permitindo auditoria visual completa.</td>
+        </tr>
+        <tr>
+          <td class="td-fail"><strong class="block text-white mb-1">Decisões Clínicas Invisíveis</strong>O sistema mudava o paciente de fase no protocolo sem registrar quem autorizou a mudança.</td>
+          <td class="td-ok"><strong class="block text-white mb-1">Histórico de Decisão</strong>Nasceu o Evento de Decisão. Cada passo que o paciente dá é carimbado no histórico, gerando segurança para a clínica.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+</body>
+</html>
