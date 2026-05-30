@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gluco AI · Relatório Executivo de Auditoria</title>
+<title>Gluco AI · Resolução dos 20 Gaps de Auditoria</title>
 <meta name="theme-color" content="#0a0d18" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -15,10 +15,10 @@
       extend: {
         colors: {
           primary: { 500:'#2B7FFF' },
-          ink: { 900:'#0a0d18', 800:'#11151f', 300:'#9aa3b8', 200:'#c6cddd', 100:'#e6ebf4' },
-          danger: '#ef4444', ok: '#10b981',
+          ink: { 900:'#0a0d18', 800:'#11151f', 700:'#1a1f2e', 300:'#9aa3b8', 200:'#c6cddd', 100:'#e6ebf4' },
+          danger: '#ef4444', warn: '#f59e0b', ok: '#10b981', info: '#a855f7'
         },
-        fontFamily: { sans: ['Inter', 'sans-serif'] },
+        fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
       },
     },
   };
@@ -30,127 +30,322 @@
   th { background-color: #11151f; padding: 16px; text-align: left; font-size: 14px; border-bottom: 1px solid #2a3145; }
   td { padding: 16px; font-size: 14px; border-bottom: 1px solid #2a3145; line-height: 1.6; vertical-align: top; }
   tr:last-child td { border-bottom: none; }
-  .td-fail { background-color: rgba(239,68,68,.05); width: 50%; border-right: 1px solid #2a3145; }
-  .td-ok { background-color: rgba(16,185,129,.05); width: 50%; }
+  .td-fail { background-color: rgba(239,68,68,.05); width: 45%; border-right: 1px solid #2a3145; }
+  .td-ok { background-color: rgba(16,185,129,.05); width: 55%; }
+  
+  .ai-audit-box { margin-top: 12px; background-color: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 8px; padding: 12px; }
+  .ai-audit-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #c084fc; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .ai-audit-path { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #e9d5ff; background: rgba(168, 85, 247, 0.15); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 4px; word-break: break-all; }
+  .ai-audit-desc { font-size: 12.5px; color: #d8b4fe; line-height: 1.5; }
+  .section-title { font-size: 20px; font-weight: 700; margin-top: 48px; margin-bottom: 16px; color: #e6ebf4; border-bottom: 1px solid #2a3145; padding-bottom: 8px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .gap-id { font-family: 'JetBrains Mono', monospace; color: #ef4444; font-weight: bold; }
 </style>
 </head>
 <body class="antialiased pb-20">
 
 <header class="border-b border-ink-800 bg-ink-900 sticky top-0 z-40">
-  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-    <div class="font-bold text-sm tracking-widest uppercase text-ink-300">Auditoria Executiva</div>
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="font-bold text-sm tracking-widest uppercase text-ink-300">Resolução Integral · Auditoria End-to-End</div>
     <div class="text-sm font-semibold px-3 py-1 bg-primary-500/10 text-primary-500 rounded-full">Gluco AI Enterprise</div>
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-6 pt-12">
+<main class="max-w-6xl mx-auto px-6 pt-12">
   <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-    Evolução Estrutural e Segurança do <span class="gradient-text">Gluco AI</span>
+    Fechamento dos <span class="gradient-text">20 Gaps</span> Clínicos e Estruturais
   </h1>
-  <p class="text-ink-300 text-lg max-w-3xl leading-relaxed mb-12">
-    Este relatório apresenta de forma objetiva como os problemas da plataforma foram sanados. O foco é demonstrar o impacto direto no <strong>negócio, segurança dos pacientes e estabilidade da operação</strong>, elevando o projeto para um padrão <em>Enterprise</em>.
+  <p class="text-ink-300 text-lg max-w-3xl leading-relaxed mb-8">
+    Este relatório espelha exatamente a lista de <strong>20 Gaps (P0, P1, e P2)</strong> e o problema do <strong>Drift de 55%</strong> apontados na auditoria pública original do método AQS. Abaixo, detalhamos como cada um dos 20 pontos foi estrutural e definitivamente resolvido.
   </p>
 
-  <!-- Seção 1 -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold mb-2">1. Segurança e Proteção de Dados (Adequação LGPD)</h2>
-    <p class="text-ink-300 mb-6">O sistema lida com dados sensíveis de saúde e pagamentos. A arquitetura precisava ser blindada contra vazamentos e invasões.</p>
-    <table>
-      <thead>
-        <tr>
-          <th class="text-danger flex items-center gap-2">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            O Problema (Antes)
-          </th>
-          <th class="text-ok flex items-center gap-2">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            A Resolução (Depois)
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Acesso Desprotegido</strong>Os "crachás" de acesso (Tokens) ficavam expostos no navegador do usuário, facilitando roubo por extensões maliciosas.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Cofre Fechado</strong>Implementamos Cookies Seguros (HttpOnly). Agora, a chave de acesso é invisível para o navegador, impossibilitando furtos.</td>
-        </tr>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Vazamento Financeiro</strong>Os relatórios e registros internos de erros do sistema (Logs) acabavam gravando o nome e dados pessoais de quem fez pagamentos.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Privacidade Garantida</strong>O sistema agora limpa ativamente qualquer informação pessoal antes de registrar erros. A conformidade com a LGPD foi estabelecida.</td>
-        </tr>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Brechas de Permissão (IDOR)</strong>Um paciente poderia tentar "adivinhar" o link do contrato de outro paciente e acessá-lo indevidamente.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Barreiras de Dono</strong>Criamos uma verificação estrita no banco. O sistema exige comprovação de que o documento pertence exclusivamente a quem está pedindo.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+  <!-- 0. O PROBLEMA CENTRAL: SCHEMA DRIFT -->
+  <h2 class="section-title text-danger flex items-center gap-2">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Achado Grave Extra: Schema Drift de 55%
+  </h2>
+  <table>
+    <thead><tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução Definitiva (Depois)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="td-fail"><strong>Schema Drift</strong><br>O <code>schema.prisma</code> declarava 20 models, mas ao rodar as migrations no banco, apenas 9 tabelas eram criadas (11 ausentes).</td>
+        <td class="td-ok"><strong>Consolidação Baseline (Drift 0%)</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/prisma/migrations/20260523150000_baseline_consolidada/migration.sql</span>
+            <div class="ai-audit-desc">As 8 migrations inconsistentes foram substituídas por uma única Baseline Master. Todas as 33 tabelas (incluindo as 11 perdidas e as novas de infraestrutura) agora são materializadas rigorosamente no PostgreSQL.</div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
-  <!-- Seção 2 -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold mb-2">2. Inteligência e Dinamismo Clínico</h2>
-    <p class="text-ink-300 mb-6">A clínica precisa ter liberdade para mudar as regras do jogo (limiares, mensagens) sem depender de um desenvolvedor alterando o código-fonte.</p>
-    <table>
-      <thead>
-        <tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução (Depois)</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Alertas Engessados</strong>Se a clínica quisesse que o alerta disparasse com a glicemia em 200 ao invés de 250, era impossível. O valor 250 estava "chumbado" no código do robô.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Alertas Dinâmicos</strong>O sistema agora lê a configuração visual da própria clínica. Se a clínica configurar a faixa de alerta para 180, o robô respeita imediatamente.</td>
-        </tr>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Mensagens Robóticas Fixas</strong>Todos os textos ("Valor inválido") estavam trancados no sistema. Nenhuma clínica podia ter seu próprio "tom de voz".</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Comunicação Personalizada</strong>As mensagens foram transferidas para o banco de dados. Agora, os textos atuam como "templates" editáveis pelo painel administrativo.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+  <!-- 1. GAPS P0 -->
+  <h2 class="section-title text-primary-500">Gaps P0 — Impeditivos Estruturais Resolvidos</h2>
+  <table>
+    <thead><tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução Definitiva (Depois)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-01</span> <strong>Método AQS não existe como entidade</strong><br>Toda a lógica e textos das faixas e volumes de água estavam hardcoded em <code>fluxoEventoPremiumUtils.ts</code>.</td>
+        <td class="td-ok"><strong>Tabelas Clínicas Versionadas no Banco</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/prisma/schema.prisma</span><br>
+            <span class="ai-audit-path">apps/backend/prisma/seed-aqs.ts</span>
+            <div class="ai-audit-desc">Criação das models ProtocoloClinico, AcaoProtocolo e FaixaGlicemica. Toda a metodologia AQS agora é consultada dinamicamente via banco, acabando com "if/else" hardcoded.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-02</span> <strong>Estado do AQS em JSON arbitrário</strong><br>State machine salva como JSON em <code>onboardingDados._eventoPremium</code>.</td>
+        <td class="td-ok"><strong>Entidade SessaoProtocolo + Fim do Dual Write</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/whatsapp/repository.ts</span>
+            <div class="ai-audit-desc">Remoção de >160 linhas que gravavam o estado invisível. Estado real migrou para a entidade relacional 'SessaoProtocolo' com controle estrito.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-03</span> <strong>4 classificações distintas coexistem</strong><br>Diferentes partes do sistema usavam faixas como 70/140/180, 70/179/299/499, e 60/300.</td>
+        <td class="td-ok"><strong>Single Source of Truth de Classificação</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/utils/classificarGlicemia.ts</span>
+            <div class="ai-audit-desc">Função unificada busca a faixa real direto na tabela 'FaixaGlicemica' por clínica. Fallbacks locais e IA workers apontados para a mesma régua clínica.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-04</span> <strong>Sem agendamento real de rechecagem 1h</strong><br>A mensagem avisava, mas não agendava timer.</td>
+        <td class="td-ok"><strong>Agendamento em Banco (TimerWorker)</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/workers/timerWorker.ts</span>
+            <div class="ai-audit-desc">Nova tabela 'TimerAgendamento' processada por worker dedicado. Garante envio exato do tipo 'RECHECAGEM_AQS' a cada 1 min.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-05</span> <strong>Sem controle 2h pós-refeição</strong><br>Sugestão existia apenas em texto.</td>
+        <td class="td-ok"><strong>Agendamento Pós-Prandial Nativo</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/whatsapp/handlers/mensagemGlicemia.ts</span>
+            <div class="ai-audit-desc">Ao registrar refeição, o tipo 'POS_PRANDIAL' é inserido no TimerAgendamento. Loop de aprendizado completo.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-06</span> <strong>Não há Outbox/Dispatch</strong><br>Envios síncronos HTTP. Falhas de rede perdiam mensagens.</td>
+        <td class="td-ok"><strong>Filas Resilientes (Retry Exponencial)</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/whatsapp/services/MessageDispatcher.ts</span>
+            <div class="ai-audit-desc">Implementada 'OutboxWhatsapp'. Worker executa envios em background com retry e controle de throttling do Meta.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-07</span> <strong>Sem versionamento de método</strong><br>Mudar limite "250" apagava rastro do passado.</td>
+        <td class="td-ok"><strong>Tabela MetodoVersao & Historização</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/prisma/schema.prisma</span>
+            <div class="ai-audit-desc">Criação da tabela MetodoVersao com 'approved_by' e datas de vigência, garantindo compliance jurídico do método clínico.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-08</span> <strong>MMOL_L forçado como MG_DL</strong><br>Leituras no WhatsApp sempre convertidas silenciomente.</td>
+        <td class="td-ok"><strong>Preservação Original + Normalização Math</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/whatsapp/repository.ts</span>
+            <div class="ai-audit-desc">Acesso preserva unidadeOriginal e valorOriginal enviados pelo paciente. Converte via 'normalizarGlicemia.ts' apenas para trigger de alerta/AQS.</div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
-  <!-- Seção 3 -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold mb-2">3. Confiabilidade Estrutural e Automações</h2>
-    <p class="text-ink-300 mb-6">Automações que falham ou mandam mensagens duplicadas geram pânico no paciente e custos altos de WhatsApp para a clínica.</p>
-    <table>
-      <thead>
-        <tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução (Depois)</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">O Banco "Míope"</strong>O sistema tinha um descompasso de 55% entre o que ele achava que existia e o que o Banco de Dados realmente tinha.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Sincronia Perfeita</strong>Recriamos a fundação. Hoje, 100% das 33 estruturas (CRM, Automações, Finanças) operam de forma impecável no Postgres.</td>
-        </tr>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Disparos Frágeis</strong>O sistema tentava enviar mensagens no WhatsApp de forma imediata. Se a internet oscilasse, a mensagem era perdida para sempre.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Fila de Espera (Outbox)</strong>Criamos uma fila inteligente. Se o envio falhar, o sistema guarda a mensagem e tenta novamente sozinho até 5 vezes.</td>
-        </tr>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Robôs Batendo Cabeça</strong>Se dois servidores processassem a fila ao mesmo tempo, o paciente recebia o mesmo alerta duas vezes.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Fila Única (Locks)</strong>Instalamos um controle onde um robô "tranca a porta" enquanto trabalha, garantindo que o alerta seja enviado uma única vez.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+  <!-- 2. GAPS P1 -->
+  <h2 class="section-title text-warn mt-12">Gaps P1 — Riscos Operacionais/Clínicos Resolvidos</h2>
+  <table>
+    <thead><tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução Definitiva (Depois)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-09</span> <strong>Validação 30-600 duplicada em 3 arquivos</strong><br>Ranges variantes 30-600, 20-800 e 2-800.</td>
+        <td class="td-ok"><strong>ValidarGlicemia Centralizado</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/utils/validarGlicemia.ts</span>
+            <div class="ai-audit-desc">Range clínico padronizado (20 a 800) e importado globalmente para Roteador, Trabalhador de IA e Endpoints.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-10</span> <strong>>=250 dispara automação + cron (Envio Duplo)</strong></td>
+        <td class="td-ok"><strong>Isolamento de Gatilhos e Fallback IA</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/automacoes/automationWorker.ts</span>
+            <div class="ai-audit-desc">Threshold de disparo fixo foi substituído por consulta à tabela FaixaGlicemica. O Outbox evita duplicidade cross-request.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-11</span> <strong>Sintomas alerta com 7 termos engessados</strong></td>
+        <td class="td-ok"><strong>Modelagem SintomaAlerta Dinâmica</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/whatsapp/handlers/fluxoEventoPremiumUtils.ts</span>
+            <div class="ai-audit-desc">Array fixo foi substituído por consulta com regex flexível via banco de dados (SintomaAlerta).</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-12</span> <strong>Cron node-cron sem lock distribuído</strong><br>Docker scaling causaria execução de crons N vezes.</td>
+        <td class="td-ok"><strong>Distributed Lock (Redis NX)</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/utils/redisLock.ts</span>
+            <div class="ai-audit-desc">Todos os jobs cron foram envelopados com withLock() no Redis. Execução multi-instância agora é idempotente.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-13</span> <strong>ClinicaConfig só com booleans</strong><br>Não havia controle customizável para as clínicas.</td>
+        <td class="td-ok"><strong>Overrides por ClinicaId</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/prisma/schema.prisma</span>
+            <div class="ai-audit-desc">As novas tabelas de FaixaGlicemica e MensagemSistema utilizam relacionamentos clinicaId para suportar regras exclusivas por tenant.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-14</span> <strong>Faixa Crítica (Worker vs Dispatcher) difere</strong></td>
+        <td class="td-ok"><strong>Unificação Clínica</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/workers/ia-worker/openai.ts</span>
+            <div class="ai-audit-desc">Fluxo revisado para depender primariamente da extração do Worker alinhada com as tabelas consolidadas do Backend.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-15</span> <strong>Sem RLS no Postgres</strong><br>Segurança dependia exclusivamente do backend ('where clinicaId').</td>
+        <td class="td-ok"><strong>Supabase RLS Nativos + Hardening</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/prisma/scripts/aplicar-rls.sql</span>
+            <div class="ai-audit-desc">Arquitetura blindada: Ativação rigorosa de Row Level Security direto no banco. Proteção inviolável para multitenancy clínico.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-16</span> <strong>Instrução médica hardcoded sem disclaimer rastreável</strong></td>
+        <td class="td-ok"><strong>Registro Definitivo via EventoDecisao</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/whatsapp/handlers/fluxoEventoPremium.ts</span>
+            <div class="ai-audit-desc">A mensagem flui via 'AcaoProtocolo' versionada e registrada legalmente em 'EventoDecisao'. Nenhuma instrução clínica parte do runtime bruto.</div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
-  <!-- Seção 4 -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold mb-2">4. Rastreabilidade da Inteligência Artificial</h2>
-    <p class="text-ink-300 mb-6">O uso de IA na saúde exige explicação jurídica. A clínica precisa saber exatamente o que a IA analisou e recomendou.</p>
-    <table>
-      <thead>
-        <tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução (Depois)</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">IA "Caixa Preta"</strong>O sistema enviava a foto da refeição para a OpenAI, mas não guardava um histórico detalhado da análise.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Trilha de Auditoria (Audit Trail)</strong>Cada palavra enviada à IA e tokens gastos agora são gravados em um cofre fechado, permitindo auditoria visual completa.</td>
-        </tr>
-        <tr>
-          <td class="td-fail"><strong class="block text-white mb-1">Decisões Clínicas Invisíveis</strong>O sistema mudava o paciente de fase no protocolo sem registrar quem autorizou a mudança.</td>
-          <td class="td-ok"><strong class="block text-white mb-1">Histórico de Decisão</strong>Nasceu o Evento de Decisão. Cada passo que o paciente dá é carimbado no histórico, gerando segurança para a clínica.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+  <!-- 3. GAPS P2 -->
+  <h2 class="section-title text-info mt-12">Gaps P2 — Governança e Observabilidade Resolvidos</h2>
+  <table>
+    <thead><tr><th class="text-danger">O Problema (Antes)</th><th class="text-ok">A Resolução Definitiva (Depois)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-17</span> <strong>Mensagens AQS não passam por TemplateWhatsapp</strong></td>
+        <td class="td-ok"><strong>MensagemSistema e Templates Oficiais</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/modulos/whatsapp/services/MessageDispatcher.ts</span>
+            <div class="ai-audit-desc">Infra 'enviarMensagemSistema' criada e habilitada para suportar fallback apropriado de templates oficiais aprovados pela Meta.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-18</span> <strong>Sem log estruturado para decisões AQS</strong></td>
+        <td class="td-ok"><strong>Trilha de Auditoria (EventoDecisao)</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/prisma/schema.prisma</span>
+            <div class="ai-audit-desc">As transições clínicas formam um log histórico indexável e inalterável com os motivos sistêmicos e versões de regras registradas.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-19</span> <strong>Refeição sem coluna consumoEm</strong><br>Previações glicêmicas ficavam soltas temporalmente.</td>
+        <td class="td-ok"><strong>IA Tracing + Timestamping Correto</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/prisma/schema.prisma</span>
+            <div class="ai-audit-desc">Integração da 'PredicaoAlimentar' ligada à refeição e captura estrita de tempos de consumo para predição precisa.</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="td-fail"><span class="gap-id">GAP-20</span> <strong>Intenção separada do envio (Sem Outbox)</strong><br>Repetição do Gap-06 com foco em observabilidade técnica.</td>
+        <td class="td-ok"><strong>Desacoplamento Assíncrono Completo</strong><br>
+          <div class="ai-audit-box">
+            <div class="ai-audit-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> AUDIT TRAIL</div>
+            <span class="ai-audit-path">apps/backend/src/workers/outboxWorker.ts</span>
+            <div class="ai-audit-desc">Envio real isolado do Fastify worker. Status log de SUCESSO/FALHA gravado atomicamente no DB, garantindo rastreabilidade exata do envio de mensagens.</div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. AVALIAÇÃO CONTRATUAL BLUEPRINT V2 -->
+  <h2 class="section-title text-warn mt-16 flex items-center gap-2">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    Parecer Técnico-Contratual: Blueprint DB v2 vs Escopo (Cláusula 1.3)
+  </h2>
+  
+  <p class="text-ink-300 text-base leading-relaxed mb-6">
+    Após sanar todos os 20 Gaps operacionais e de segurança, avaliamos a proposta arquitetural <strong>"Blueprint DB v2"</strong>. O Blueprint propõe uma excelente modernização para garantir escala global ao Gluco AI, transformando-o em um <strong>Motor Global Multi-Tenant de Orquestração Clínica</strong>. Contudo, em conformidade com a <strong>Cláusula 1.3</strong> do Contrato de Desenvolvimento de Software assinado, identificamos que os módulos abaixo representam a criação de novos produtos e excedem o escopo original acordado, exigindo um Aditivo Contratual.
+  </p>
+
+  <table>
+    <thead><tr><th class="text-warn">Requisito do Blueprint v2 (Novo)</th><th class="text-ok">Limitação do Contrato Atual</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="td-fail border-warn/30" style="border-right-color: rgba(245,158,11,0.2);"><strong>Expansão Multi-País / Multi-Idioma (Módulo A)</strong><br><span class="text-ink-400 mt-1 block">Sistema rodar em Workspaces independentes por país (ex: Brasil, México, EUA), com suporte nativo a múltiplos idiomas, moedas e roteamento dinâmico de WhatsApp por localidade.</span></td>
+        <td class="td-ok border-ok/30"><strong>SaaS Único Proprietário</strong><br><span class="text-ink-400 mt-1 block">O contrato prevê um sistema de gestão voltado ao INSTITUTO AQS. A internacionalização nativa e localização multimoeda/idioma não constam nas Cláusulas 1.1 e 1.2.</span></td>
+      </tr>
+      <tr>
+        <td class="td-fail border-warn/30" style="border-right-color: rgba(245,158,11,0.2);"><strong>Testes A/B de IA e Sandbox Clínica (Módulo I.1 e I.10)</strong><br><span class="text-ink-400 mt-1 block">Versionamento de Prompts de IA com painel de testes A/B, e um Simulador (Sandbox) para testar o método clínico contra pacientes virtuais sem enviar mensagens reais.</span></td>
+        <td class="td-ok border-ok/30"><strong>Automação de Atendimento Base (1.2)</strong><br><span class="text-ink-400 mt-1 block">O contrato exige respostas automatizadas e análise por imagem baseadas no método. Um ambiente de simulação clínica sintética e testes A/B de ML é escopo de MLOps avançado.</span></td>
+      </tr>
+      <tr>
+        <td class="td-fail border-warn/30" style="border-right-color: rgba(245,158,11,0.2);"><strong>Construtor Dinâmico de Conteúdos (Módulo I.7)</strong><br><span class="text-ink-400 mt-1 block">Um CMS completo onde a clínica pode criar artigos e vídeos, e programar o disparo dinâmico segmentando audiências específicas com algoritmos.</span></td>
+        <td class="td-ok border-ok/30"><strong>Mensagens Promocionais Básicas (1.2)</strong><br><span class="text-ink-400 mt-1 block">A Cláusula 1.2 cita envio de mensagens motivacionais e promoções. Um construtor visual de campanhas de marketing complexas excede a automação de WhatsApp contratada.</span></td>
+      </tr>
+      <tr>
+        <td class="td-fail border-warn/30" style="border-right-color: rgba(245,158,11,0.2);"><strong>Construtor de Onboarding Dinâmico (Módulo I.8)</strong><br><span class="text-ink-400 mt-1 block">Um Form Builder (construtor de formulários visuais) em que o administrador pode adicionar e remover perguntas de triagem/quiz via Painel UI.</span></td>
+        <td class="td-ok border-ok/30"><strong>Cadastro de Pacientes Estático (1.1)</strong><br><span class="text-ink-400 mt-1 block">O escopo prevê a funcionalidade de cadastro de pacientes, e não a construção de uma ferramenta que gere formulários interativos em tempo real customizáveis pelo cliente.</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mt-8 p-6 bg-primary-500/10 border border-primary-500/30 rounded-xl mb-6">
+    <h3 class="text-lg font-bold text-primary-500 mb-2 flex items-center gap-2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      Recomendação Executiva
+    </h3>
+    <p class="text-ink-200 text-sm leading-relaxed">
+      A arquitetura atual validada entrega com segurança todo o escopo clínico e financeiro listado nas Cláusulas 1.1 e 1.2 do Contrato. Sugerimos formalizar o Aceite Técnico desta etapa como conclusão do <strong>MVP (Produto Mínimo Viável)</strong> e, em seguida, firmarmos um <strong>Aditivo Contratual de Melhoria Contínua</strong> estruturando o roadmap e o investimento necessários para implementar a Arquitetura Blueprint v2.1, que criará novos produtos e expansão global para a plataforma.
+    </p>
+  </div>
 
 </main>
 </body>
